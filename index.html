@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get Your Dream Website Built | Professional Web Design</title>
+<meta name="description" content="Professional web design services. Tell us about your project and receive a custom quote for your dream website.">
+<meta name="keywords" content="web design, website development, custom website, web developer, order website">
+<meta name="author" content="WebDesign Pro">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg-primary:#0a0a0f;--bg-secondary:#12121a;--bg-card:rgba(255,255,255,0.03);
+--text-primary:#f0f0f5;--text-secondary:#9090a0;--text-muted:#606070;
+--accent:#6c5ce7;--accent-glow:rgba(108,92,231,0.4);--accent-secondary:#a29bfe;
+--gradient:linear-gradient(135deg,#6c5ce7,#a29bfe,#fd79a8);
+--border:rgba(255,255,255,0.06);--glass:rgba(255,255,255,0.04);
+--shadow:0 8px 32px rgba(0,0,0,0.4);
+--success:#00b894;--warning:#fdcb6e;--error:#e17055;
+}
+[data-theme="light"]{
+--bg-primary:#f5f5fa;--bg-secondary:#ffffff;--bg-card:rgba(0,0,0,0.02);
+--text-primary:#1a1a2e;--text-secondary:#555570;--text-muted:#8888a0;
+--border:rgba(0,0,0,0.08);--glass:rgba(255,255,255,0.7);
+--shadow:0 8px 32px rgba(0,0,0,0.1);
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'Inter',sans-serif;background:var(--bg-primary);color:var(--text-primary);line-height:1.6;overflow-x:hidden;transition:background 0.4s,color 0.4s}
+h1,h2,h3,h4,h5{font-family:'Space Grotesk',sans-serif;font-weight:700;line-height:1.2}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--bg-secondary)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:4px}
+
+/* Animations */
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:0.8}}
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px var(--accent-glow)}50%{box-shadow:0 0 40px var(--accent-glow),0 0 60px rgba(108,92,231,0.2)}}
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes bounce{0%,20%,50%,80%,100%{transform:translateY(0)}40%{transform:translateY(-10px)}60%{transform:translateY(-5px)}}
+@keyframes ripple{to{transform:scale(4);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes morphBlob{0%,100%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%}50%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%}}
+
+.animate-on-scroll{opacity:0;transform:translateY(30px);transition:all 0.6s cubic-bezier(0.16,1,0.3,1)}
+.animate-on-scroll.visible{opacity:1;transform:translateY(0)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 0;transition:all 0.3s}
+nav.scrolled{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:10px 0}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;gap:32px;align-items:center;list-style:none}
+.nav-links a{font-size:0.9rem;font-weight:500;color:var(--text-secondary);transition:color 0.3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--gradient);transition:width 0.3s}
+.nav-links a:hover{color:var(--text-primary)}
+.nav-links a:hover::after{width:100%}
+.theme-toggle{width:44px;height:44px;border-radius:12px;border:1px solid var(--border);background:var(--glass);backdrop-filter:blur(10px);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:all 0.3s}
+.theme-toggle:hover{border-color:var(--accent);box-shadow:0 0 15px var(--accent-glow)}
+.mobile-menu-btn{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+.mobile-menu-btn span{width:24px;height:2px;background:var(--text-primary);transition:all 0.3s;border-radius:2px}
+.mobile-nav{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg-primary);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:32px}
+.mobile-nav.active{display:flex}
+.mobile-nav a{font-size:1.5rem;font-weight:600;color:var(--text-primary);transition:color 0.3s}
+.mobile-nav a:hover{color:var(--accent)}
+.mobile-nav-close{position:absolute;top:24px;right:24px;background:none;border:none;color:var(--text-primary);font-size:2rem;cursor:pointer}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:120px 0 80px}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.15;animation:morphBlob 8s ease-in-out infinite}
+.hero-blob-1{width:500px;height:500px;background:#6c5ce7;top:-100px;right:-100px;animation-delay:0s}
+.hero-blob-2{width:400px;height:400px;background:#fd79a8;bottom:-100px;left:-100px;animation-delay:2s}
+.hero-blob-3{width:300px;height:300px;background:#00b894;top:50%;left:50%;animation-delay:4s}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:0.3}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:800px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:50px;border:1px solid var(--border);background:var(--glass);backdrop-filter:blur(10px);font-size:0.85rem;color:var(--accent-secondary);margin-bottom:24px;animation:slideUp 0.6s ease}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--success);animation:pulse 2s infinite}
+.hero-title{font-size:clamp(2.5rem,6vw,4.5rem);margin-bottom:20px;animation:slideUp 0.6s ease 0.1s both}
+.hero-title .gradient-text{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200% 200%;animation:gradientShift 4s ease infinite}
+.hero-subtitle{font-size:clamp(1rem,2vw,1.25rem);color:var(--text-secondary);max-width:600px;margin:0 auto 40px;animation:slideUp 0.6s ease 0.2s both}
+.hero-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation:slideUp 0.6s ease 0.3s both}
+.hero-stats{display:flex;gap:48px;justify-content:center;margin-top:60px;animation:slideUp 0.6s ease 0.4s both}
+.hero-stat{text-align:center}
+.hero-stat-num{font-size:2rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-stat-label{font-size:0.85rem;color:var(--text-muted);margin-top:4px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border-radius:14px;font-size:1rem;font-weight:600;border:none;cursor:pointer;transition:all 0.3s cubic-bezier(0.16,1,0.3,1);position:relative;overflow:hidden;font-family:'Inter',sans-serif}
+.btn .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,0.35);transform:scale(0);animation:rippleAnim 0.7s ease-out forwards;pointer-events:none}
+@keyframes rippleAnim{to{transform:scale(4);opacity:0}}
+.btn .btn-icon{transition:transform 0.3s cubic-bezier(0.16,1,0.3,1)}
+.btn-primary{background:var(--gradient);color:#fff;box-shadow:0 4px 20px var(--accent-glow)}
+.btn-primary:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 8px 35px var(--accent-glow)}
+.btn-primary:active{transform:translateY(0) scale(0.97);box-shadow:0 2px 10px var(--accent-glow);transition:all 0.1s}
+.btn-secondary{background:var(--glass);color:var(--text-primary);border:1px solid var(--border);backdrop-filter:blur(10px)}
+.btn-secondary:hover{border-color:var(--accent);transform:translateY(-3px) scale(1.03);box-shadow:0 8px 25px rgba(108,92,231,0.15)}
+.btn-secondary:active{transform:translateY(0) scale(0.97);transition:all 0.1s}
+.btn-whatsapp{background:#25D366;color:#fff;box-shadow:0 4px 20px rgba(37,211,102,0.3)}
+.btn-whatsapp:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 8px 35px rgba(37,211,102,0.4)}
+.btn-whatsapp:active{transform:translateY(0) scale(0.97);box-shadow:0 2px 10px rgba(37,211,102,0.3);transition:all 0.1s}
+.btn.loading{pointer-events:none;opacity:0.8}
+@keyframes btnSuccess{0%{transform:scale(1)}30%{transform:scale(0.92)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.btn-success{animation:btnSuccess 0.4s cubic-bezier(0.16,1,0.3,1)}
+
+/* Sections */
+section{padding:100px 0}
+.section-header{text-align:center;margin-bottom:60px}
+.section-badge{display:inline-block;padding:6px 16px;border-radius:50px;background:rgba(108,92,231,0.1);color:var(--accent-secondary);font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:2px;margin-bottom:16px}
+.section-title{font-size:clamp(2rem,4vw,3rem);margin-bottom:16px}
+.section-subtitle{color:var(--text-secondary);max-width:600px;margin:0 auto;font-size:1.05rem}
+
+/* Services */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.service-card{background:var(--glass);border:1px solid var(--border);border-radius:20px;padding:36px;backdrop-filter:blur(10px);transition:all 0.4s cubic-bezier(0.16,1,0.3,1);position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gradient);opacity:0;transition:opacity 0.3s}
+.service-card:hover{transform:translateY(-8px);border-color:var(--accent);box-shadow:var(--shadow)}
+.service-card:hover::before{opacity:1}
+.service-icon{width:56px;height:56px;border-radius:14px;background:rgba(108,92,231,0.1);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:20px}
+.service-card h3{font-size:1.2rem;margin-bottom:12px}
+.service-card p{color:var(--text-secondary);font-size:0.95rem;line-height:1.7}
+
+/* Portfolio */
+.portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.portfolio-card{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/10;background:var(--bg-secondary);border:1px solid var(--border);transition:all 0.4s}
+.portfolio-card:hover{transform:scale(1.02);box-shadow:var(--shadow)}
+.portfolio-img{width:100%;height:100%;object-fit:cover;background:linear-gradient(135deg,var(--bg-secondary),var(--bg-card))}
+.portfolio-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.8),transparent);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;opacity:0;transition:opacity 0.3s}
+.portfolio-card:hover .portfolio-overlay{opacity:1}
+.portfolio-overlay h3{color:#fff;font-size:1.1rem;margin-bottom:4px}
+.portfolio-overlay p{color:rgba(255,255,255,0.7);font-size:0.85rem}
+.portfolio-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;background:linear-gradient(135deg,rgba(108,92,231,0.1),rgba(253,121,168,0.1))}
+
+/* Testimonials */
+.testimonials-track{display:flex;gap:24px;overflow:hidden;padding:20px 0}
+.testimonial-card{min-width:360px;background:var(--glass);border:1px solid var(--border);border-radius:20px;padding:32px;backdrop-filter:blur(10px);flex-shrink:0}
+.testimonial-stars{color:#fdcb6e;font-size:1rem;margin-bottom:16px}
+.testimonial-text{color:var(--text-secondary);line-height:1.8;margin-bottom:20px;font-size:0.95rem}
+.testimonial-author{display:flex;align-items:center;gap:12px}
+.testimonial-avatar{width:44px;height:44px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:0.9rem}
+.testimonial-info h4{font-size:0.95rem}
+.testimonial-info p{font-size:0.8rem;color:var(--text-muted)}
+
+/* FAQ */
+.faq-list{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq-item{background:var(--glass);border:1px solid var(--border);border-radius:16px;overflow:hidden;backdrop-filter:blur(10px);transition:all 0.3s}
+.faq-item.active{border-color:var(--accent)}
+.faq-question{padding:20px 24px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;transition:color 0.3s}
+.faq-question:hover{color:var(--accent)}
+.faq-arrow{transition:transform 0.3s;font-size:1.2rem}
+.faq-item.active .faq-arrow{transform:rotate(180deg)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height 0.4s cubic-bezier(0.16,1,0.3,1),padding 0.4s;padding:0 24px;color:var(--text-secondary);line-height:1.8}
+.faq-item.active .faq-answer{max-height:300px;padding:0 24px 20px}
+
+/* Order Form */
+.order-section{background:var(--bg-secondary);border-radius:30px;border:1px solid var(--border);padding:60px;margin-top:20px;position:relative;overflow:hidden}
+.order-section::before{content:'';position:absolute;top:-50%;right:-50%;width:100%;height:100%;background:radial-gradient(circle,rgba(108,92,231,0.05),transparent);pointer-events:none}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.form-group{display:flex;flex-direction:column;gap:8px}
+.form-group.full-width{grid-column:1/-1}
+.form-label{font-size:0.9rem;font-weight:600;color:var(--text-primary)}
+.form-label .required{color:var(--error);margin-left:4px}
+.form-input,.form-select,.form-textarea{padding:14px 18px;border-radius:12px;border:1px solid var(--border);background:var(--bg-primary);color:var(--text-primary);font-size:0.95rem;font-family:'Inter',sans-serif;transition:all 0.3s;outline:none}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(108,92,231,0.15)}
+.form-input.error,.form-select.error,.form-textarea.error{border-color:var(--error);box-shadow:0 0 0 3px rgba(225,112,85,0.15)}
+.error-message{font-size:0.8rem;color:var(--error);display:none}
+.form-input.error ~ .error-message,.form-select.error ~ .error-message,.form-textarea.error ~ .error-message{display:block}
+.form-select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%239090a0' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.form-textarea{min-height:150px;resize:vertical}
+
+/* Features checkboxes */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.feature-check{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:1px solid var(--border);cursor:pointer;transition:all 0.25s cubic-bezier(0.16,1,0.3,1);font-size:0.9rem}
+.feature-check:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 12px rgba(108,92,231,0.1)}
+.feature-check.selected{background:rgba(108,92,231,0.12);border-color:var(--accent);box-shadow:0 0 0 3px rgba(108,92,231,0.1)}
+.feature-check input{display:none}
+.feature-check .checkmark{width:20px;height:20px;border-radius:6px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;transition:all 0.3s;flex-shrink:0}
+.feature-check.selected .checkmark{background:var(--accent);border-color:var(--accent)}
+.feature-check.selected .checkmark::after{content:'✓';color:#fff;font-size:0.7rem}
+.form-submit{text-align:center;margin-top:40px}
+.form-submit .btn{min-width:300px;justify-content:center;font-size:1.1rem;padding:18px 40px}
+
+/* Floating WhatsApp */
+.whatsapp-float{position:fixed;bottom:24px;right:24px;z-index:998;display:flex;align-items:center;gap:12px}
+.whatsapp-float .tooltip{background:var(--bg-secondary);color:var(--text-primary);padding:10px 16px;border-radius:10px;font-size:0.85rem;font-weight:500;box-shadow:var(--shadow);border:1px solid var(--border);opacity:0;transform:translateX(10px);transition:all 0.3s;white-space:nowrap}
+.whatsapp-float:hover .tooltip{opacity:1;transform:translateX(0)}
+.whatsapp-btn{width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff;box-shadow:0 4px 20px rgba(37,211,102,0.4);transition:all 0.3s;cursor:pointer;border:none;animation:pulse 2s infinite}
+.whatsapp-btn:hover{transform:scale(1.1);box-shadow:0 6px 30px rgba(37,211,102,0.5)}
+
+/* Footer */
+footer{background:var(--bg-secondary);border-top:1px solid var(--border);padding:60px 0 30px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand p{color:var(--text-secondary);margin-top:12px;font-size:0.9rem;line-height:1.7}
+.footer-col h4{font-size:0.95rem;margin-bottom:16px}
+.footer-col a{display:block;color:var(--text-secondary);font-size:0.9rem;padding:4px 0;transition:color 0.3s}
+.footer-col a:hover{color:var(--accent)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;color:var(--text-muted);font-size:0.85rem}
+.footer-social{display:flex;gap:12px}
+.footer-social a{width:36px;height:36px;border-radius:10px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;transition:all 0.3s;font-size:0.9rem}
+.footer-social a:hover{border-color:var(--accent);background:rgba(108,92,231,0.1)}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:24px}
+.contact-item{display:flex;gap:16px;align-items:flex-start}
+.contact-item-icon{width:48px;height:48px;border-radius:12px;background:rgba(108,92,231,0.1);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.contact-item h4{font-size:0.95rem;margin-bottom:4px}
+.contact-item p{color:var(--text-secondary);font-size:0.9rem}
+
+/* Success Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:2000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
+.modal-overlay.active{display:flex}
+.modal{background:var(--bg-secondary);border:1px solid var(--border);border-radius:24px;padding:48px;text-align:center;max-width:440px;width:90%;animation:slideUp 0.4s ease}
+.modal-icon{width:80px;height:80px;border-radius:50%;background:rgba(0,184,148,0.1);display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 24px;animation:bounce 0.6s ease}
+.modal h2{font-size:1.5rem;margin-bottom:12px}
+.modal p{color:var(--text-secondary);margin-bottom:32px}
+
+/* Loading spinner */
+.spinner{display:none;width:20px;height:20px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.6s linear infinite}
+.btn.loading .spinner{display:block}
+.btn.loading .btn-text{display:none}
+
+/* Back to top */
+.back-to-top{position:fixed;bottom:100px;right:28px;width:44px;height:44px;border-radius:12px;background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:997;opacity:0;transform:translateY(20px);transition:all 0.3s;font-size:1.1rem;color:var(--text-primary)}
+.back-to-top.visible{opacity:1;transform:translateY(0)}
+.back-to-top:hover{border-color:var(--accent);box-shadow:0 0 15px var(--accent-glow)}
+
+/* Responsive */
+@media(max-width:900px){
+.nav-links{display:none}
+.mobile-menu-btn{display:flex}
+.form-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr 1fr}
+.contact-grid{grid-template-columns:1fr}
+.order-section{padding:32px 20px}
+.hero-stats{gap:24px}
+.hero-stat-num{font-size:1.5rem}
+}
+@media(max-width:600px){
+.hero{padding:100px 0 60px}
+.hero-stats{flex-direction:column;gap:16px}
+.footer-grid{grid-template-columns:1fr}
+.features-grid{grid-template-columns:1fr}
+.portfolio-grid{grid-template-columns:1fr}
+.testimonial-card{min-width:300px}
+section{padding:60px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+<div class="container nav-inner">
+<a href="#" class="logo">WebCraft</a>
+<ul class="nav-links">
+<li><a href="#services">Services</a></li>
+<li><a href="#portfolio">Portfolio</a></li>
+<li><a href="#testimonials">Testimonials</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#contact">Contact</a></li>
+<li><a href="#order" class="btn btn-primary" style="padding:10px 24px">Order Now</a></li>
+</ul>
+<button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+<button class="mobile-menu-btn" onclick="openMobileNav()" aria-label="Menu">
+<span></span><span></span><span></span>
+</button>
+</div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+<button class="mobile-nav-close" onclick="closeMobileNav()">✕</button>
+<a href="#services" onclick="closeMobileNav()">Services</a>
+<a href="#portfolio" onclick="closeMobileNav()">Portfolio</a>
+<a href="#testimonials" onclick="closeMobileNav()">Testimonials</a>
+<a href="#faq" onclick="closeMobileNav()">FAQ</a>
+<a href="#contact" onclick="closeMobileNav()">Contact</a>
+<a href="#order" onclick="closeMobileNav()" class="btn btn-primary" style="margin-top:16px">Order Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+<div class="hero-bg">
+<div class="hero-blob hero-blob-1"></div>
+<div class="hero-blob hero-blob-2"></div>
+<div class="hero-blob hero-blob-3"></div>
+<div class="hero-grid"></div>
+</div>
+<div class="container hero-content">
+<div class="hero-badge"><span class="dot"></span> Available for new projects</div>
+<h1 class="hero-title">Get Your <span class="gradient-text">Dream Website</span> Built</h1>
+<p class="hero-subtitle">Tell me about your project and receive a custom quote. From landing pages to full e-commerce stores — I build it all.</p>
+<div class="hero-cta">
+<a href="#order" class="btn btn-primary">
+<span class="btn-text">Start Your Project</span>
+<span>→</span>
+</a>
+<a href="#portfolio" class="btn btn-secondary">View My Work</a>
+</div>
+<div class="hero-stats">
+<div class="hero-stat"><div class="hero-stat-num" data-count="150">0</div><div class="hero-stat-label">Projects Completed</div></div>
+<div class="hero-stat"><div class="hero-stat-num" data-count="120">0</div><div class="hero-stat-label">Happy Clients</div></div>
+<div class="hero-stat"><div class="hero-stat-num" data-count="5">0</div><div class="hero-stat-label">Years Experience</div></div>
+</div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+<div class="container">
+<div class="section-header animate-on-scroll">
+<div class="section-badge">What I Offer</div>
+<h2 class="section-title">Services I Provide</h2>
+<p class="section-subtitle">End-to-end web solutions tailored to your business needs</p>
+</div>
+<div class="services-grid">
+<div class="service-card animate-on-scroll">
+<div class="service-icon">🎨</div>
+<h3>Custom Design</h3>
+<p>Pixel-perfect, unique designs crafted specifically for your brand identity and target audience.</p>
+</div>
+<div class="service-card animate-on-scroll">
+<div class="service-icon">📱</div>
+<h3>Responsive Development</h3>
+<p>Seamless experience across all devices — mobile, tablet, and desktop.</p>
+</div>
+<div class="service-card animate-on-scroll">
+<div class="service-icon">⚡</div>
+<h3>Performance Optimized</h3>
+<p>Lightning-fast loading speeds with optimized code and assets.</p>
+</div>
+<div class="service-card animate-on-scroll">
+<div class="service-icon">🛒</div>
+<h3>E-Commerce Solutions</h3>
+<p>Full-featured online stores with secure payment integration and inventory management.</p>
+</div>
+<div class="service-card animate-on-scroll">
+<div class="service-icon">🔍</div>
+<h3>SEO Optimization</h3>
+<p>Search engine friendly websites that rank higher and drive organic traffic.</p>
+</div>
+<div class="service-card animate-on-scroll">
+<div class="service-icon">🛡️</div>
+<h3>Maintenance & Support</h3>
+<p>Ongoing support, updates, and security to keep your website running smoothly.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+<div class="container">
+<div class="section-header animate-on-scroll">
+<div class="section-badge">My Work</div>
+<h2 class="section-title">Recent Projects</h2>
+<p class="section-subtitle">A selection of websites I've built for satisfied clients</p>
+</div>
+<div class="portfolio-grid">
+<div class="portfolio-card animate-on-scroll">
+<div class="portfolio-placeholder">🏢</div>
+<div class="portfolio-overlay">
+<h3>Corporate Business Site</h3>
+<p>Business Website · 8 Pages</p>
+</div>
+</div>
+<div class="portfolio-card animate-on-scroll">
+<div class="portfolio-placeholder">🛍️</div>
+<div class="portfolio-overlay">
+<h3>E-Commerce Store</h3>
+<p>E-Commerce · 25+ Products</p>
+</div>
+</div>
+<div class="portfolio-card animate-on-scroll">
+<div class="portfolio-placeholder">🍽️</div>
+<div class="portfolio-overlay">
+<h3>Restaurant Website</h3>
+<p>Restaurant · Online Ordering</p>
+</div>
+</div>
+<div class="portfolio-card animate-on-scroll">
+<div class="portfolio-placeholder">📸</div>
+<div class="portfolio-overlay">
+<h3>Photography Portfolio</h3>
+<p>Portfolio · Gallery Focus</p>
+</div>
+</div>
+<div class="portfolio-card animate-on-scroll">
+<div class="portfolio-placeholder">🏥</div>
+<div class="portfolio-overlay">
+<h3>Healthcare Platform</h3>
+<p>Healthcare · Booking System</p>
+</div>
+</div>
+<div class="portfolio-card animate-on-scroll">
+<div class="portfolio-placeholder">🎓</div>
+<div class="portfolio-overlay">
+<h3>Educational Portal</h3>
+<p>Education · LMS Integration</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" style="overflow:hidden">
+<div class="container">
+<div class="section-header animate-on-scroll">
+<div class="section-badge">Testimonials</div>
+<h2 class="section-title">What Clients Say</h2>
+<p class="section-subtitle">Don't just take my word for it — hear from my clients</p>
+</div>
+</div>
+<div class="testimonials-track" id="testimonialTrack">
+<div class="testimonial-card">
+<div class="testimonial-stars">★★★★★</div>
+<p class="testimonial-text">"Amazing work! The website exceeded my expectations. Very professional and delivered on time. Highly recommended!"</p>
+<div class="testimonial-author">
+<div class="testimonial-avatar">AK</div>
+<div class="testimonial-info"><h4>Ahmed Khan</h4><p>Business Owner</p></div>
+</div>
+</div>
+<div class="testimonial-card">
+<div class="testimonial-stars">★★★★★</div>
+<p class="testimonial-text">"My e-commerce store looks incredible and sales have increased dramatically. The attention to detail is outstanding."</p>
+<div class="testimonial-author">
+<div class="testimonial-avatar">SM</div>
+<div class="testimonial-info"><h4>Sara Malik</h4><p>Online Store Owner</p></div>
+</div>
+</div>
+<div class="testimonial-card">
+<div class="testimonial-stars">★★★★★</div>
+<p class="testimonial-text">"Professional, responsive, and incredibly talented. They understood my vision perfectly and brought it to life."</p>
+<div class="testimonial-author">
+<div class="testimonial-avatar">RA</div>
+<div class="testimonial-info"><h4>Rehan Ali</h4><p>Restaurant Owner</p></div>
+</div>
+</div>
+<div class="testimonial-card">
+<div class="testimonial-stars">★★★★★</div>
+<p class="testimonial-text">"The best investment for my business. The website is fast, beautiful, and my customers love it. Will work again!"</p>
+<div class="testimonial-author">
+<div class="testimonial-avatar">FN</div>
+<div class="testimonial-info"><h4>Fatima Noor</h4><p>Fashion Brand</p></div>
+</div>
+</div>
+<div class="testimonial-card">
+<div class="testimonial-stars">★★★★★</div>
+<p class="testimonial-text">"From concept to launch, everything was handled professionally. My school website is exactly what I wanted."</p>
+<div class="testimonial-author">
+<div class="testimonial-avatar">IH</div>
+<div class="testimonial-info"><h4>Imran Hussain</h4><p>School Director</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ORDER FORM -->
+<section id="order">
+<div class="container">
+<div class="section-header animate-on-scroll">
+<div class="section-badge">Get Started</div>
+<h2 class="section-title">Order Your Website</h2>
+<p class="section-subtitle">Fill in the details below and I'll get back to you with a custom quote</p>
+</div>
+<div class="order-section animate-on-scroll">
+<form id="orderForm" novalidate>
+<div class="form-grid">
+
+<div class="form-group">
+<label class="form-label">Full Name <span class="required">*</span></label>
+<input type="text" class="form-input" id="fullName" placeholder="Enter your full name" required>
+<span class="error-message">Please enter your full name</span>
+</div>
+
+<div class="form-group">
+<label class="form-label">WhatsApp Number <span class="required">*</span></label>
+<input type="tel" class="form-input" id="whatsapp" placeholder="+92 3XX XXXXXXX" required>
+<span class="error-message">Please enter a valid WhatsApp number</span>
+</div>
+
+<div class="form-group">
+<label class="form-label">Email Address</label>
+<input type="email" class="form-input" id="email" placeholder="your@email.com">
+<span class="error-message">Please enter a valid email</span>
+</div>
+
+<div class="form-group">
+<label class="form-label">Country <span class="required">*</span></label>
+<input type="text" class="form-input" id="country" placeholder="e.g. Pakistan" required>
+<span class="error-message">Please enter your country</span>
+</div>
+
+<div class="form-group">
+<label class="form-label">Website Type <span class="required">*</span></label>
+<select class="form-select" id="websiteType" required>
+<option value="">Select website type</option>
+<option>Business Website</option>
+<option>Personal Website</option>
+<option>Portfolio Website</option>
+<option>E-commerce Store</option>
+<option>Dropshipping Store</option>
+<option>Blog Website</option>
+<option>News Website</option>
+<option>Educational Website</option>
+<option>School Website</option>
+<option>College Website</option>
+<option>University Website</option>
+<option>Restaurant Website</option>
+<option>Hotel Website</option>
+<option>Travel Website</option>
+<option>Real Estate Website</option>
+<option>Construction Website</option>
+<option>Healthcare Website</option>
+<option>Clinic Website</option>
+<option>Hospital Website</option>
+<option>Gym Website</option>
+<option>Fitness Website</option>
+<option>Sports Website</option>
+<option>Event Website</option>
+<option>Wedding Website</option>
+<option>Nonprofit Website</option>
+<option>Membership Website</option>
+<option>Subscription Website</option>
+<option>Job Board Website</option>
+<option>Marketplace Website</option>
+<option>Directory Website</option>
+<option>Landing Page</option>
+<option>SaaS Website</option>
+<option>Startup Website</option>
+<option>Agency Website</option>
+<option>Freelancer Website</option>
+<option>Photography Website</option>
+<option>Law Firm Website</option>
+
+</select>
+<span class="error-message">Please select a website type</span>
+</div>
+
+<div class="form-group">
+<label class="form-label">Number of Pages <span class="required">*</span></label>
+<select class="form-select" id="numPages" required>
+<option value="">Select number of pages</option>
+<option>1 Page</option>
+<option>2-5 Pages</option>
+<option>6-10 Pages</option>
+<option>10+ Pages</option>
+</select>
+<span class="error-message">Please select number of pages</span>
+</div>
+
+<div class="form-group full-width">
+<label class="form-label">Features Needed</label>
+<div class="features-grid" id="featuresGrid">
+<label class="feature-check"><input type="checkbox" value="Contact Form"><span class="checkmark"></span>Contact Form</label>
+<label class="feature-check"><input type="checkbox" value="WhatsApp Chat"><span class="checkmark"></span>WhatsApp Chat</label>
+<label class="feature-check"><input type="checkbox" value="Online Payments"><span class="checkmark"></span>Online Payments</label>
+
+<label class="feature-check"><input type="checkbox" value="Booking System"><span class="checkmark"></span>Booking System</label>
+<label class="feature-check"><input type="checkbox" value="Appointment System"><span class="checkmark"></span>Appointment System</label>
+<label class="feature-check"><input type="checkbox" value="Live Chat"><span class="checkmark"></span>Live Chat</label>
+<label class="feature-check"><input type="checkbox" value="Blog"><span class="checkmark"></span>Blog</label>
+<label class="feature-check"><input type="checkbox" value="Product Catalog"><span class="checkmark"></span>Product Catalog</label>
+<label class="feature-check"><input type="checkbox" value="Shopping Cart"><span class="checkmark"></span>Shopping Cart</label>
+
+<label class="feature-check"><input type="checkbox" value="Multilingual Support"><span class="checkmark"></span>Multilingual Support</label>
+
+<label class="feature-check"><input type="checkbox" value="Google Maps"><span class="checkmark"></span>Google Maps</label>
+<label class="feature-check"><input type="checkbox" value="Social Media Integration"><span class="checkmark"></span>Social Media Integration</label>
+<label class="feature-check"><input type="checkbox" value="Image Gallery"><span class="checkmark"></span>Image Gallery</label>
+<label class="feature-check"><input type="checkbox" value="Video Gallery"><span class="checkmark"></span>Video Gallery</label>
+<label class="feature-check"><input type="checkbox" value="Custom Features"><span class="checkmark"></span>Custom Features</label>
+</div>
+</div>
+
+<div class="form-group">
+<label class="form-label">Budget Range <span class="required">*</span></label>
+<select class="form-select" id="budget" required>
+<option value="">Select your budget</option>
+<option>Under $100</option>
+<option>$100-$300</option>
+<option>$300-$500</option>
+<option>$500-$1000</option>
+<option>$1000+</option>
+</select>
+<span class="error-message">Please select your budget</span>
+</div>
+
+<div class="form-group">
+<label class="form-label">Project Deadline <span class="required">*</span></label>
+<select class="form-select" id="deadline" required>
+<option value="">Select deadline</option>
+<option>Urgent</option>
+<option>1 Week</option>
+<option>2 Weeks</option>
+<option>1 Month</option>
+<option>Flexible</option>
+</select>
+<span class="error-message">Please select a deadline</span>
+</div>
+
+<div class="form-group">
+<label class="form-label">Preferred Contact Method <span class="required">*</span></label>
+<select class="form-select" id="contactMethod" required>
+<option value="">Select contact method</option>
+<option>WhatsApp</option>
+<option>Email</option>
+<option>Phone Call</option>
+</select>
+<span class="error-message">Please select contact method</span>
+</div>
+
+<div class="form-group full-width">
+<label class="form-label">Project Details <span class="required">*</span></label>
+<textarea class="form-textarea" id="projectDetails" placeholder="Describe your project in detail:
+
+• What is your website about?
+• What pages do you need?
+• What features do you need?
+• Any example websites?
+• Preferred colors and style?
+• Any special requirements?" required></textarea>
+<span class="error-message">Please describe your project</span>
+</div>
+
+</div>
+
+<div class="form-submit">
+<button type="submit" class="btn btn-whatsapp" id="submitBtn">
+<span class="spinner"></span>
+<span class="btn-text">🚀 Request Website Quote</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+<div class="container">
+<div class="section-header animate-on-scroll">
+<div class="section-badge">FAQ</div>
+<h2 class="section-title">Frequently Asked Questions</h2>
+<p class="section-subtitle">Got questions? I've got answers</p>
+</div>
+<div class="faq-list animate-on-scroll">
+<div class="faq-item active">
+<div class="faq-question" onclick="toggleFaq(this)">
+<span>How long does it take to build a website?</span>
+<span class="faq-arrow">▾</span>
+</div>
+<div class="faq-answer">
+<p>It depends on the complexity. A simple landing page takes 1-3 days, while a full e-commerce store can take 1-3 weeks. You'll get a timeline with your quote.</p>
+</div>
+</div>
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFaq(this)">
+<span>Do you offer revisions?</span>
+<span class="faq-arrow">▾</span>
+</div>
+<div class="faq-answer">
+<p>Yes! All projects include up to 3 rounds of revisions to make sure you're 100% satisfied with the final result.</p>
+</div>
+</div>
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFaq(this)">
+<span>Will my website be mobile-friendly?</span>
+<span class="faq-arrow">▾</span>
+</div>
+<div class="faq-answer">
+<p>Absolutely! Every website I build is fully responsive and looks great on all devices — phones, tablets, and desktops.</p>
+</div>
+</div>
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFaq(this)">
+<span>Do you provide hosting and domain?</span>
+<span class="faq-arrow">▾</span>
+</div>
+<div class="faq-answer">
+<p>I can help you set up hosting and domain. I'll recommend the best options based on your needs and budget.</p>
+</div>
+</div>
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFaq(this)">
+<span>What payment methods do you accept?</span>
+<span class="faq-arrow">▾</span>
+</div>
+<div class="faq-answer">
+<p>I accept bank transfers, JazzCash, EasyPaisa, and international payment methods. 50% upfront, 50% on delivery.</p>
+</div>
+</div>
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFaq(this)">
+<span>Can I update the website myself after it's built?</span>
+<span class="faq-arrow">▾</span>
+</div>
+<div class="faq-answer">
+<p>Yes! I build websites with user-friendly CMS platforms so you can easily update content, add products, and manage your site.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="container">
+<div class="section-header animate-on-scroll">
+<div class="section-badge">Get In Touch</div>
+<h2 class="section-title">Contact Me</h2>
+<p class="section-subtitle">Have a question? Let's talk about your project</p>
+</div>
+<div class="contact-grid animate-on-scroll">
+<div class="contact-info">
+<div class="contact-item">
+<div class="contact-item-icon">💬</div>
+<div>
+<h4>WhatsApp</h4>
+<p>+92 348 096 3891</p>
+</div>
+</div>
+<div class="contact-item">
+<div class="contact-item-icon">📧</div>
+<div>
+<h4>Email</h4>
+<p>Available on request</p>
+</div>
+</div>
+<div class="contact-item">
+<div class="contact-item-icon">⏰</div>
+<div>
+<h4>Working Hours</h4>
+<p>Mon - Sat: 9AM - 9PM</p>
+</div>
+</div>
+<div class="contact-item">
+<div class="contact-item-icon">🌍</div>
+<div>
+<h4>Location</h4>
+<p>Available Worldwide</p>
+</div>
+</div>
+</div>
+<div>
+<a href="https://wa.me/923480963891?text=Hi!%20I%20want%20to%20discuss%20a%20website%20project." target="_blank" class="btn btn-whatsapp" style="width:100%;justify-content:center">
+💬 Chat on WhatsApp
+</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<div class="logo" style="font-size:1.8rem">WebCraft</div>
+<p>Professional web design services. Turning your ideas into beautiful, functional websites that drive results.</p>
+</div>
+<div class="footer-col">
+<h4>Quick Links</h4>
+<a href="#services">Services</a>
+<a href="#portfolio">Portfolio</a>
+<a href="#testimonials">Testimonials</a>
+<a href="#faq">FAQ</a>
+</div>
+<div class="footer-col">
+<h4>Services</h4>
+<a href="#order">Business Website</a>
+<a href="#order">E-Commerce Store</a>
+<a href="#order">Portfolio Website</a>
+<a href="#order">Landing Page</a>
+</div>
+<div class="footer-col">
+<h4>Support</h4>
+<a href="#contact">Contact Me</a>
+<a href="#faq">Help Center</a>
+<a href="#">Privacy Policy</a>
+<a href="#">Terms of Service</a>
+</div>
+</div>
+<div class="footer-bottom">
+<p>&copy; 2026 WebCraft. All rights reserved.</p>
+<div class="footer-social">
+<a href="https://wa.me/923480963891" target="_blank" title="WhatsApp">💬</a>
+<a href="#" title="Instagram">📷</a>
+<a href="#" title="Twitter">🐦</a>
+<a href="#" title="LinkedIn">💼</a>
+</div>
+</div>
+</div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<div class="whatsapp-float">
+<span class="tooltip">Chat with us!</span>
+<a href="https://wa.me/923480963891?text=Hi!%20I%20want%20to%20order%20a%20website." target="_blank" class="whatsapp-btn" aria-label="Chat on WhatsApp">💬</a>
+</div>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<!-- Success Modal -->
+<div class="modal-overlay" id="successModal">
+<div class="modal">
+<div class="modal-icon">✅</div>
+<h2>Request Sent!</h2>
+<p>Your website quote request has been sent via WhatsApp. I'll get back to you shortly!</p>
+<button class="btn btn-primary" onclick="closeModal()" style="margin:0 auto">Got It!</button>
+</div>
+</div>
+
+<script>
+// Theme
+function toggleTheme(){
+const html=document.documentElement;
+const btn=document.querySelector('.theme-toggle');
+if(html.dataset.theme==='dark'){html.dataset.theme='light';btn.textContent='☀️'}
+else{html.dataset.theme='dark';btn.textContent='🌙'}
+localStorage.setItem('theme',html.dataset.theme);
+}
+(function(){const t=localStorage.getItem('theme');if(t){document.documentElement.dataset.theme=t;document.querySelector('.theme-toggle').textContent=t==='dark'?'🌙':'☀️'}})();
+
+// Nav scroll
+window.addEventListener('scroll',()=>{
+document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
+document.getElementById('backToTop').classList.toggle('visible',window.scrollY>500);
+});
+
+// Mobile nav
+function openMobileNav(){document.getElementById('mobileNav').classList.add('active')}
+function closeMobileNav(){document.getElementById('mobileNav').classList.remove('active')}
+
+// FAQ
+function toggleFaq(el){
+const item=el.parentElement;
+const wasActive=item.classList.contains('active');
+document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('active'));
+if(!wasActive)item.classList.add('active');
+}
+
+// Features - event delegation
+document.getElementById('featuresGrid').addEventListener('click',function(e){
+const label=e.target.closest('.feature-check');
+if(!label)return;
+const checkbox=label.querySelector('input[type="checkbox"]');
+checkbox.checked=!checkbox.checked;
+label.classList.toggle('selected',checkbox.checked);
+});
+
+// Counter animation
+function animateCounters(){
+document.querySelectorAll('[data-count]').forEach(el=>{
+const target=parseInt(el.dataset.count);
+const duration=2000;
+const start=performance.now();
+function update(now){
+const elapsed=now-start;
+const progress=Math.min(elapsed/duration,1);
+const eased=1-Math.pow(1-progress,3);
+el.textContent=Math.round(target*eased)+'+';
+if(progress<1)requestAnimationFrame(update);
+}
+requestAnimationFrame(update);
+});
+}
+
+// Scroll animations
+const observer=new IntersectionObserver((entries)=>{
+entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}});
+},{threshold:0.1});
+document.querySelectorAll('.animate-on-scroll').forEach(el=>observer.observe(el));
+
+// Counter observer
+let counterDone=false;
+const counterObs=new IntersectionObserver((entries)=>{
+entries.forEach(e=>{
+if(e.isIntersecting&&!counterDone){counterDone=true;animateCounters();counterObs.disconnect()}
+});
+},{threshold:0.3});
+document.querySelectorAll('.hero-stats').forEach(el=>counterObs.observe(el));
+
+// Testimonial auto-scroll
+(function(){
+const track=document.getElementById('testimonialTrack');
+let scrollPos=0;
+setInterval(()=>{
+scrollPos+=1;
+if(scrollPos>=track.scrollWidth-track.clientWidth)scrollPos=0;
+track.scrollLeft=scrollPos;
+},20);
+})();
+
+// Form validation & submit
+document.getElementById('orderForm').addEventListener('submit',function(e){
+e.preventDefault();
+let valid=true;
+const required=[
+{id:'fullName',msg:'Please enter your full name'},
+{id:'whatsapp',msg:'Please enter a valid WhatsApp number'},
+{id:'country',msg:'Please enter your country'},
+{id:'websiteType',msg:'Please select a website type'},
+{id:'numPages',msg:'Please select number of pages'},
+{id:'budget',msg:'Please select your budget'},
+{id:'deadline',msg:'Please select a deadline'},
+{id:'contactMethod',msg:'Please select contact method'},
+{id:'projectDetails',msg:'Please describe your project'}
+];
+required.forEach(r=>{
+const el=document.getElementById(r.id);
+if(!el.value.trim()){el.classList.add('error');valid=false}
+else el.classList.remove('error');
+});
+if(!valid)return;
+
+// Collect features
+const features=[];
+document.querySelectorAll('.feature-check input[type="checkbox"]:checked').forEach(i=>features.push(i.value));
+
+// Build message
+const name=document.getElementById('fullName').value;
+const whatsapp=document.getElementById('whatsapp').value;
+const email=document.getElementById('email').value||'Not provided';
+const country=document.getElementById('country').value;
+const websiteType=document.getElementById('websiteType').value;
+const numPages=document.getElementById('numPages').value;
+const budget=document.getElementById('budget').value;
+const deadline=document.getElementById('deadline').value;
+const contactMethod=document.getElementById('contactMethod').value;
+const details=document.getElementById('projectDetails').value;
+
+const msg=`🚀 *NEW WEBSITE ORDER*
+
+👤 *Name:* ${name}
+📱 *WhatsApp:* ${whatsapp}
+📧 *Email:* ${email}
+🌍 *Country:* ${country}
+🌐 *Website Type:* ${websiteType}
+📄 *Pages:* ${numPages}
+⚙️ *Features:* ${features.length?features.join(', '):'None selected'}
+💰 *Budget:* ${budget}
+⏰ *Deadline:* ${deadline}
+📞 *Contact Method:* ${contactMethod}
+
+📝 *Project Details:*
+${details}
+
+_Please contact this client regarding their website project._`;
+
+const btn=document.getElementById('submitBtn');
+btn.classList.add('loading');
+
+setTimeout(()=>{
+const url=`https://wa.me/923480963891?text=${encodeURIComponent(msg)}`;
+window.open(url,'_blank');
+btn.classList.remove('loading');
+document.getElementById('successModal').classList.add('active');
+this.reset();
+document.querySelectorAll('.feature-check').forEach(f=>f.classList.remove('selected'));
+},800);
+});
+
+function closeModal(){document.getElementById('successModal').classList.remove('active')}
+
+// Ripple effect on ALL buttons
+document.addEventListener('click',function(e){
+const btn=e.target.closest('.btn');
+if(!btn||btn.classList.contains('loading'))return;
+const rect=btn.getBoundingClientRect();
+const size=Math.max(rect.width,rect.height);
+const x=e.clientX-rect.left-size/2;
+const y=e.clientY-rect.top-size/2;
+const ripple=document.createElement('span');
+ripple.className='ripple';
+ripple.style.width=ripple.style.height=size+'px';
+ripple.style.left=x+'px';
+ripple.style.top=y+'px';
+btn.appendChild(ripple);
+ripple.addEventListener('animationend',()=>ripple.remove());
+});
+
+// Smooth press effect on all buttons
+document.querySelectorAll('.btn').forEach(btn=>{
+btn.addEventListener('mousedown',()=>{btn.style.transition='transform 0.1s, box-shadow 0.1s'});
+btn.addEventListener('mouseup',()=>{btn.style.transition='all 0.3s cubic-bezier(0.16,1,0.3,1)'});
+});
+
+// Success animation on submit button
+document.getElementById('submitBtn').addEventListener('click',function(){
+if(this.classList.contains('loading'))return;
+this.classList.add('btn-success');
+setTimeout(()=>this.classList.remove('btn-success'),500);
+});
+
+// Feature checkbox bounce animation
+document.getElementById('featuresGrid').addEventListener('click',function(e){
+const label=e.target.closest('.feature-check');
+if(!label)return;
+label.style.transform='scale(0.93)';
+setTimeout(()=>{label.style.transform='scale(1)'},150);
+});
+
+// Theme toggle spin
+document.querySelector('.theme-toggle').addEventListener('click',function(){
+this.style.transform='rotate(360deg) scale(1.1)';
+setTimeout(()=>{this.style.transform='rotate(0) scale(1)'},400);
+});
+
+// WhatsApp float bounce on hover
+const waBtn=document.querySelector('.whatsapp-btn');
+waBtn.addEventListener('mouseenter',()=>{waBtn.style.animation='bounce 0.5s ease'});
+waBtn.addEventListener('mouseleave',()=>{waBtn.style.animation='pulse 2s infinite'});
+
+// FAQ arrow animation
+document.querySelectorAll('.faq-question').forEach(q=>{
+q.addEventListener('click',function(){
+const arrow=this.querySelector('.faq-arrow');
+arrow.style.transform=arrow.style.transform==='rotate(180deg)'?'rotate(0)':'rotate(180deg)';
+});
+});
+
+// Modal success checkmark pop
+const modalObs=new MutationObserver(()=>{
+const icon=document.querySelector('.modal-icon');
+if(icon&&icon.closest('.modal-overlay.active')){
+icon.style.transform='scale(0)';
+setTimeout(()=>{icon.style.transform='scale(1.15)'},100);
+setTimeout(()=>{icon.style.transform='scale(1)'},300);
+}
+});
+modalObs.observe(document.getElementById('successModal'),{attributes:true,attributeFilter:['class']});
+
+// Remove error on focus
+document.querySelectorAll('.form-input,.form-select,.form-textarea').forEach(el=>{
+el.addEventListener('focus',()=>el.classList.remove('error'));
+});
+</script>
+</body>
+</html>
